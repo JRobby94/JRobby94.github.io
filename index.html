@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jacob Robinson | Software Developer: AI, Automation & Trading Systems</title>
+  <meta name="description" content="Portfolio of Jacob Robinson: Python developer building trading bots, MCP/AI integrations, and automation. Available for freelance and contract work.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💻</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav">
+    <a href="#top" class="brand">JR<span>.dev</span></a>
+    <nav>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#about">About</a>
+      <a href="#contact" class="btn btn-sm">Hire me</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <p class="eyebrow" id="availability"></p>
+      <h1 id="name"></h1>
+      <p class="headline" id="headline"></p>
+      <p class="tagline" id="tagline"></p>
+      <div class="cta">
+        <a href="#projects" class="btn">See my work</a>
+        <button class="btn btn-ghost" id="openChatHero">Ask my AI assistant</button>
+      </div>
+      <ul class="why" id="why"></ul>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="filters" id="filters"></div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section id="services">
+      <h2>What I can build for you</h2>
+      <ul class="services" id="servicesList"></ul>
+    </section>
+
+    <section id="skills">
+      <h2>Skills & tools</h2>
+      <div class="skills" id="skillsList"></div>
+    </section>
+
+    <section id="about">
+      <h2>How I work</h2>
+      <p class="summary" id="summary"></p>
+      <ul class="how" id="howList"></ul>
+      <h3>Timeline</h3>
+      <ol class="timeline" id="timeline"></ol>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2>Let's work together</h2>
+      <p>Freelance project, long-term contract, or full-time role: tell me what you need.</p>
+      <div class="cta">
+        <a class="btn" id="emailBtn">Email me</a>
+        <a class="btn btn-ghost" id="githubBtn" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <p class="muted" id="location"></p>
+    </section>
+  </main>
+
+  <footer>© <span id="year"></span> Jacob Robinson</footer>
+
+  <!-- Project detail modal -->
+  <dialog id="modal">
+    <button class="close" aria-label="Close" id="modalClose">×</button>
+    <div id="modalBody"></div>
+  </dialog>
+
+  <!-- Chatbot -->
+  <button class="chat-fab" id="chatFab" aria-label="Open chat">💬 Ask about my work</button>
+  <div class="chat" id="chat" hidden>
+    <div class="chat-head">
+      <strong>Ask about Jacob's work</strong>
+      <button class="close" id="chatClose" aria-label="Close chat">×</button>
+    </div>
+    <div class="chat-log" id="chatLog"></div>
+    <div class="chips" id="chips"></div>
+    <form class="chat-form" id="chatForm">
+      <input id="chatInput" maxlength="500" placeholder="e.g. Has he built trading bots?" autocomplete="off">
+      <button class="btn btn-sm" type="submit">Send</button>
+    </form>
+    <p class="chat-note">Answers come only from this portfolio. For anything else, email Jacob.</p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
