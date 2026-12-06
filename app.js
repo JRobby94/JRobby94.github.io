@@ -9,6 +9,7 @@
   try { D = await (await fetch("data/portfolio.json")).json(); }
   catch (e) { document.body.insertAdjacentHTML("afterbegin", "<p style='padding:20px;color:#f87171'>Couldn't load data/portfolio.json. If you opened the file directly, run a local server (see README).</p>"); return; }
   const P = D.profile;
+  D.projects = D.projects.filter((p) => !p.hidden); // hidden projects never reach the page or the chatbot
 
   // ---------- Render ----------
   $("name").textContent = P.name;

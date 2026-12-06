@@ -172,7 +172,9 @@
         "Integrations planned/used: DataForSEO, Google Places/Reviews API, Twilio, SendGrid.",
         "Full business plan with competitor pricing research (BrightLocal, Moz Local, Whitespark) and a three-scenario revenue model."
       ],
-      "needsInput": "Which parts are built and working today vs. designed? A screenshot of the diagnostic app would help a lot."
+      "needsInput": "Which parts are built and working today vs. designed? A screenshot of the diagnostic app would help a lot.",
+      "hidden": true,
+      "hiddenReason": "Jake 12/6: not built / not recognized. Resume claim to fix."
     },
     {
       "id": "dashboards",
@@ -242,7 +244,9 @@
         "Local LLM integration for token-free, private usage.",
         "Exploring AI automation tools that handle specific job functions for businesses."
       ],
-      "needsInput": "Short demo on dummy documents, if possible."
+      "needsInput": "Short demo on dummy documents, if possible.",
+      "hidden": true,
+      "hiddenReason": "Jake 12/6: not built / not recognized. Resume claim to fix."
     },
     {
       "id": "website",
@@ -282,19 +286,8 @@
     {
       "group": "Backend & Data",
       "items": [
-        "FastAPI",
-        "PostgreSQL",
-        "Redis",
-        "Celery",
         "SQLite",
         "DuckDB"
-      ]
-    },
-    {
-      "group": "Frontend & Apps",
-      "items": [
-        "React",
-        "Tauri"
       ]
     },
     {
@@ -314,7 +307,6 @@
         "Claude skills",
         "LLM-integrated tooling",
         "Local LLMs",
-        "RAG",
         "Claude Code"
       ]
     },
@@ -324,15 +316,6 @@
         "Docker",
         "Render",
         "API-key authentication"
-      ]
-    },
-    {
-      "group": "Integrations",
-      "items": [
-        "DataForSEO",
-        "Google Places/Reviews API",
-        "Twilio",
-        "SendGrid"
       ]
     }
   ],
@@ -349,7 +332,7 @@
     "Strategy audits: walk-forward validation and statistical checks on your backtest before you risk capital",
     "AI integrations: MCP servers and Claude connectors over your business data",
     "Automation: scheduled reports, PDF generation, data pipelines",
-    "Backend APIs with FastAPI and PostgreSQL, deployed with Docker"
+    "Python APIs and integrations: connecting platforms, data feeds, and internal tools, deployed with Docker"
   ],
   "timeline": [
     {
@@ -370,5 +353,21 @@
       "detail": "MCP server live on Render.",
       "needsInput": true
     }
-  ]
+  ],
+  "_removedSkills": {
+    "items": [
+      "FastAPI",
+      "PostgreSQL",
+      "Redis",
+      "Celery",
+      "React",
+      "Tauri",
+      "RAG",
+      "DataForSEO",
+      "Google Places/Reviews API",
+      "Twilio",
+      "SendGrid"
+    ],
+    "why": "Only backed by the unbuilt SEO app / unrecognized RAG project. Restore any Jake confirms using."
+  }
 }
