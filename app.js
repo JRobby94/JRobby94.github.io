@@ -39,6 +39,7 @@
     const list = D.projects.filter((p) => active === "All" || p.categories.includes(active));
     $("grid").innerHTML = list.map((p) => `
       <article class="card ${p.featured && active === "All" ? "featured" : ""}" tabindex="0" data-id="${p.id}">
+        ${p.images ? `<img class="thumb" src="${esc(p.thumb || p.images[0].src)}" alt="${esc(p.images[0].alt)}" loading="lazy">` : ""}
         <div>${p.featured ? '<span class="badge star">★ Featured</span>' : ""}<span class="badge status">${esc(p.status)}</span></div>
         <h3>${esc(p.title)}</h3>
         <p class="sub">${esc(p.subtitle)}</p>
@@ -55,6 +56,7 @@
     $("modalBody").innerHTML = `
       <span class="badge status">${esc(p.status)}</span>
       <h3>${esc(p.title)}</h3><p class="muted">${esc(p.subtitle)}</p>
+      ${p.images ? `<div class="gallery">${p.images.map((i) => `<figure><img src="${esc(i.src)}" alt="${esc(i.alt)}" loading="lazy"><figcaption>${esc(i.alt)}</figcaption></figure>`).join("")}</div>` : ""}
       <h4>The problem</h4><p>${esc(p.problem)}</p>
       <h4>What I built</h4><ul>${p.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>
       ${p.tools ? `<h4>Tools exposed to Claude</h4><div class="tags">${p.tools.map((t) => `<code class="tag">${esc(t)}</code>`).join("")}</div>` : ""}

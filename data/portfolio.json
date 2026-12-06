@@ -62,7 +62,17 @@
         "search_orders",
         "top_products"
       ],
-      "needsInput": "Clean screenshot or short demo GIF."
+      "images": [
+        {
+          "src": "assets/ledgerly-demo.gif",
+          "alt": "Claude answering 'why did revenue drop two days ago, and what's low on stock?' using Ledgerly's tools (sample shop data)"
+        },
+        {
+          "src": "assets/ledgerly-architecture.png",
+          "alt": "Ledgerly architecture: Claude connects over streamable HTTP with an API key to the MCP server, which reads SQLite in read-only mode; only draft_reorder can write"
+        }
+      ],
+      "thumb": "assets/ledgerly-answer.png"
     },
     {
       "id": "trading",
@@ -122,7 +132,17 @@
         "A 5-point review framework I now run on any strategy: lookahead scan, walk-forward re-split, cluster resampling, multiple-comparison correction, and portfolio-level re-simulation.",
         "A 5-stage build-to-deploy pipeline with pass/fail gates: spec, backtest, walk-forward validation, paper trading, go-live."
       ],
-      "needsInput": "Publishable charts from the audit (case study is on Upwork)."
+      "needsInput": "Optional: redacted sample finding PDF could be linked.",
+      "images": [
+        {
+          "src": "assets/audit-checklist.jpg",
+          "alt": "The Audit Checklist: five checks a backtest has to survive"
+        },
+        {
+          "src": "assets/idea-to-live.jpg",
+          "alt": "From Idea to Live: five stages with a pass/fail gate at each"
+        }
+      ]
     },
     {
       "id": "seo",
