@@ -200,6 +200,34 @@
       "needsInput": "Screenshot."
     },
     {
+      "id": "painpoints",
+      "featured": false,
+      "title": "Local Business Pain-Point Finder",
+      "subtitle": "Find what local businesses struggle with before pitching a solution",
+      "status": "Built",
+      "categories": [
+        "AI",
+        "Automation",
+        "Data"
+      ],
+      "stack": [
+        "Python",
+        "Ollama (local LLM)",
+        "OpenStreetMap APIs",
+        "pandas"
+      ],
+      "link": null,
+      "summary": "A $0-cost pipeline that finds small local businesses, classifies their low-star review complaints with a local LLM, and ranks the most common operational pain points across the whole market.",
+      "problem": "Cold outreach with a guessed solution rarely lands. Real complaints in public reviews show what businesses actually need fixed.",
+      "highlights": [
+        "Discovers businesses across several cities and niches via OpenStreetMap (Nominatim geocoding + Overpass queries), with retries, de-duplication, and chain/franchise filtering.",
+        "Classifies each complaint into 9 operational categories (missed calls, slow quotes, billing, scheduling, follow-up, and more) with a local Ollama model, so no API keys or per-call cost.",
+        "Aggregates mentions across all businesses into a ranked pain-point list, then exports a ranked lead table (CSV) with the top pain point and evidence for each business.",
+        "Originally wired to Google Places and the Anthropic API; re-engineered to run fully free and local after weighing API costs.",
+        "Configurable targets (cities, niches, OSM tags, search radius) and a one-command end-to-end run."
+      ]
+    },
+    {
       "id": "reports",
       "featured": false,
       "title": "Report Automation",
@@ -280,7 +308,8 @@
         "SQL",
         "pandas",
         "REST APIs",
-        "Git"
+        "Git",
+        "OpenStreetMap APIs"
       ]
     },
     {
@@ -307,6 +336,7 @@
         "Claude skills",
         "LLM-integrated tooling",
         "Local LLMs",
+        "Ollama",
         "Claude Code"
       ]
     },
