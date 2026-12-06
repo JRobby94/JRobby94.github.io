@@ -19,6 +19,7 @@
   $("location").textContent = P.location;
   $("emailBtn").href = "mailto:" + P.email + "?subject=" + encodeURIComponent("Project inquiry from your portfolio");
   $("githubBtn").href = P.github;
+  $("upworkBtn").href = P.upwork;
   $("year").textContent = new Date().getFullYear();
   $("why").innerHTML = D.whyMe.map((w) => `<li><strong>${esc(w.title)}</strong><span>${esc(clean(w.text))}</span></li>`).join("");
   $("servicesList").innerHTML = D.services.map((s) => `<li>${esc(s)}</li>`).join("");
@@ -58,7 +59,7 @@
       <h4>What I built</h4><ul>${p.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>
       ${p.tools ? `<h4>Tools exposed to Claude</h4><div class="tags">${p.tools.map((t) => `<code class="tag">${esc(t)}</code>`).join("")}</div>` : ""}
       <h4>Stack</h4><div class="tags">${p.stack.map((s) => `<span class="tag">${esc(s)}</span>`).join("")}</div>
-      ${p.link ? `<p style="margin-top:20px"><a class="btn btn-sm" href="${esc(p.link)}" target="_blank" rel="noopener">View code</a></p>` : ""}`;
+      ${p.link ? `<p style="margin-top:20px"><a class="btn btn-sm" href="${esc(p.link)}" target="_blank" rel="noopener">${p.link.includes("upwork") ? "View on Upwork" : "View code"}</a></p>` : ""}`;
     $("modal").showModal();
   }
   $("grid").onclick = (e) => { const c = e.target.closest(".card"); if (c) openProject(c.dataset.id); };
@@ -72,7 +73,7 @@
     ai: "ai", llm: "ai", llms: "ai", claude: "ai", gpt: "ai", chatbot: "ai", mcp: "mcp", rag: "rag", database: "sql", databases: "sql", postgres: "postgresql",
     api: "api", apis: "api", frontend: "react", ui: "react", desktop: "tauri", deploy: "deployment", deployed: "deployment", hosting: "deployment",
     pdf: "pdf", pdfs: "pdf", machine: "ml", learning: "ml", ml: "ml", reports: "report", seo: "seo", test: "testing", tests: "testing", tested: "testing", secure: "security", safety: "security", injection: "security" };
-  const norm = (w) => SYN[w] || w.replace(/(ing|es|s)$/, "");
+  const norm = (w) => SYN[w] || (w.length > 4 ? w.replace(/(ations?|ates?|ated|ating|ions?|ing|ies|es|ed|s|y|e)$/, "") : w);
   const toks = (s) => String(s).toLowerCase().replace(/[^a-z0-9+#.\s]/g, " ").split(/\s+/).filter((w) => w && !STOP.has(w)).map(norm).filter((w) => w.length > 1);
 
   // Build searchable chunks
@@ -88,9 +89,10 @@
   chunks.push({ text: P.summary, extra: "summary background experience self-taught", weight: 0.8 });
   chunks.forEach((c) => { c.set = new Set(toks(c.text)); c.extraSet = new Set(toks(c.extra || "")); if (c.project) c.titleSet = new Set(toks(c.project.title)); });
 
-  const contactLine = `You can reach Jacob at ${P.email}, or use the Email button at the bottom of the page.`;
+  const contactLine = `You can reach Jacob at ${P.email}, or hire him through Upwork (link at the bottom of the page).`;
   const intents = [
     { re: /\b(contact|email|reach|hire|phone|call|get in touch)\b/i, a: () => contactLine },
+    { re: /\bupwork\b/i, a: () => `Jacob is on Upwork (identity verified): ${P.upwork}` },
     { re: /\b(rate|rates|price|pricing|cost|charge|hourly|budget|quote)\b/i, a: () => `Rates aren't listed on the site; they depend on the project. ${contactLine}` },
     { re: /\b(available|availability|freelance|contract|full[- ]?time|remote|relocat)/i, a: () => `${P.availability} Based in ${P.location}. ${contactLine}` },
     { re: /\b(all|list|what) (of )?(his |the )?projects?\b|\bportfolio\b|\bwhat has he built\b/i,
@@ -128,7 +130,7 @@
   function openChat() { $("chat").hidden = false; $("chatFab").hidden = true; if (!log.children.length) add("Hi! I can answer questions about Jacob's projects, skills, and availability, using only what's on this site.", "bot"); $("chatInput").focus(); }
   $("chatFab").onclick = openChat; $("openChatHero").onclick = openChat;
   $("chatClose").onclick = () => { $("chat").hidden = true; $("chatFab").hidden = false; };
-  const sugg = ["Has he built trading bots?", "What is Ledgerly?", "Does he know FastAPI?", "Is he available for contracts?"];
+  const sugg = ["Has he built trading bots?", "What is Ledgerly?", "How does he validate strategies?", "Is he available for contracts?"];
   $("chips").innerHTML = sugg.map((s) => `<button type="button">${esc(s)}</button>`).join("");
   $("chips").onclick = (e) => { if (e.target.tagName === "BUTTON") ask(e.target.textContent); };
   function ask(q) { q = q.trim().slice(0, 500); if (!q) return; add(q, "user"); setTimeout(() => add(answer(q), "bot"), 250); }

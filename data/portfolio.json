@@ -8,7 +8,8 @@
     "email": "buildabot@proton.me",
     "github": "https://github.com/JRobby94",
     "availability": "Open to freelance/contract work and full-time development roles.",
-    "summary": "Self-taught software developer building production-grade Python systems: algorithmic trading bots, AI automation tools, and full-stack applications. Background as a business owner brings a practical, ship-it engineering approach: comfortable working solo across the full stack, from backend architecture to deployment, and fluent in modern AI-assisted development tools to move fast without sacrificing code quality. Particular depth in trading systems and applied AI."
+    "summary": "Self-taught software developer building production-grade Python systems: algorithmic trading bots, AI automation tools, and full-stack applications. Background as a business owner brings a practical, ship-it engineering approach: comfortable working solo across the full stack, from backend architecture to deployment, and fluent in modern AI-assisted development tools to move fast without sacrificing code quality. Particular depth in trading systems and applied AI.",
+    "upwork": "https://www.upwork.com/freelancers/~01776b65ab5e755d1c"
   },
   "whyMe": [
     {
@@ -31,8 +32,17 @@
       "title": "Ledgerly",
       "subtitle": "Claude-connected business data server",
       "status": "Deployed",
-      "categories": ["AI", "Backend"],
-      "stack": ["Python", "MCP", "SQLite", "Docker", "Render"],
+      "categories": [
+        "AI",
+        "Backend"
+      ],
+      "stack": [
+        "Python",
+        "MCP",
+        "SQLite",
+        "Docker",
+        "Render"
+      ],
       "link": "https://github.com/JRobby94/ledgerly",
       "summary": "A custom MCP server that lets Claude answer plain-English questions about a shop's sales, inventory, and customers. The model never writes SQL.",
       "problem": "Owners want to ask questions like 'what's low on stock?' or 'how did this week compare to last?' without opening spreadsheets, and without letting an AI run free on their database.",
@@ -40,12 +50,19 @@
         "Six typed, validated tools over parameterized SQL; the model never writes SQL.",
         "Read-only database access enforced at the connection level (tested), with one deliberately narrow draft-only write path.",
         "14 automated tests covering input validation and injection attempts.",
-        "A Claude skill encodes the daily-report process (tools to call, trailing-baseline comparison, output format), run on a schedule as a Claude scheduled task.",
+        "A Claude skill runs the daily report: pulls yesterday's numbers, compares them to a 7-day baseline, flags moves over 25%, and drafts reorders for anything under 10 days of stock, in under 200 words with every number sourced from a tool call.",
         "Zero-token Python fallback script (Task Scheduler/cron) for production use.",
-        "Deployed on Render behind required API-key authentication and connected to Claude as a custom connector."
+        "Remote access requires an API key. Ships with a Dockerfile (Render, Railway, Fly.io) and works with Claude Code and Claude Desktop through standard MCP config."
       ],
-      "tools": ["customer_summary", "draft_reorder", "get_revenue", "low_stock", "search_orders", "top_products"],
-      "needsInput": "Screenshot or short demo GIF of Claude answering a question through Ledgerly."
+      "tools": [
+        "customer_summary",
+        "draft_reorder",
+        "get_revenue",
+        "low_stock",
+        "search_orders",
+        "top_products"
+      ],
+      "needsInput": "Clean screenshot or short demo GIF."
     },
     {
       "id": "trading",
@@ -53,19 +70,59 @@
       "title": "Algorithmic Trading Bot Platform",
       "subtitle": "Live, paper, and backtesting for crypto and stocks",
       "status": "Active",
-      "categories": ["Trading", "ML", "Backend"],
-      "stack": ["Python", "Alpaca API", "Binance US API", "DuckDB", "ML"],
+      "categories": [
+        "Trading",
+        "ML",
+        "Backend"
+      ],
+      "stack": [
+        "Python",
+        "Alpaca API",
+        "Binance US API",
+        "DuckDB",
+        "ML"
+      ],
       "link": null,
-      "summary": "A full trading system spanning live trading, paper trading, and backtesting for both crypto and stocks.",
+      "summary": "A full trading system spanning live trading, paper trading, and backtesting for both crypto and stocks, including an opening-range-breakout day-trading bot running live against a real Alpaca brokerage account.",
       "problem": "Strategies need to be tested honestly on history, then run live with real order execution, and bad trades need to be filtered out before they happen.",
       "highlights": [
+        "Live opening-range-breakout day-trading bot on a real Alpaca account, with production risk controls: ATR-based position sizing, a daily loss halt, and trade caps.",
         "Live exchange/broker integrations: Alpaca for equities, Binance US for crypto, for real-time order execution.",
         "Momentum-breakout backtesting strategy.",
         "Separate reusable backtest library package (core engine, crypto data module, stock data module) backed by DuckDB.",
         "ML 'mistake-filter' models trained on historical trade logs across ~20 crypto pairs to reduce losing trades.",
-        "Being packaged as a portfolio piece for freelance trading-bot development work."
+        "Being packaged as a portfolio piece for freelance trading-bot development work.",
+        "Risk-parity position sizing and a walk-forward data splitter in the codebase."
       ],
       "needsInput": "Public repo or sanitized demo, a sample backtest chart, and any results you're comfortable publishing (no numbers are shown until you provide them)."
+    },
+    {
+      "id": "audit",
+      "featured": false,
+      "title": "Trading Strategy Validation & Audit",
+      "subtitle": "Proving (or killing) strategy ideas before they touch real money",
+      "status": "Completed",
+      "categories": [
+        "Trading",
+        "ML",
+        "Data"
+      ],
+      "stack": [
+        "Python",
+        "pandas",
+        "Statistics",
+        "Automated testing"
+      ],
+      "link": "https://www.upwork.com/freelancers/~01776b65ab5e755d1c",
+      "summary": "A two-week research audit of the live trading bot: six proposed improvements, each tested with walk-forward validation, day-clustered bootstrap resampling, and Bonferroni-corrected significance testing.",
+      "problem": "Most backtests look great because of hidden bugs or luck. A strategy change should only go live if it survives honest testing.",
+      "highlights": [
+        "Five of six proposed improvements were rejected before reaching a live order.",
+        "Caught a lookahead bug that would have shipped as a falsely impressive result.",
+        "A 5-point review framework I now run on any strategy: lookahead scan, walk-forward re-split, cluster resampling, multiple-comparison correction, and portfolio-level re-simulation.",
+        "A 5-stage build-to-deploy pipeline with pass/fail gates: spec, backtest, walk-forward validation, paper trading, go-live."
+      ],
+      "needsInput": "Publishable charts from the audit (case study is on Upwork)."
     },
     {
       "id": "seo",
@@ -73,8 +130,19 @@
       "title": "Local SEO Diagnostic & Automation Platform",
       "subtitle": "Three-layer SaaS for contractors and local businesses",
       "status": "In development",
-      "categories": ["Full-stack", "SaaS"],
-      "stack": ["Python", "FastAPI", "React", "Tauri", "PostgreSQL", "Redis", "Celery"],
+      "categories": [
+        "Full-stack",
+        "SaaS"
+      ],
+      "stack": [
+        "Python",
+        "FastAPI",
+        "React",
+        "Tauri",
+        "PostgreSQL",
+        "Redis",
+        "Celery"
+      ],
       "link": null,
       "summary": "A desktop diagnostic app, done-for-you implementation services, and ongoing SaaS tools (rank tracking, citation monitoring, review management) for roofers, contractors, and other local businesses.",
       "problem": "Local businesses lose leads to poor search visibility and can't tell why. Existing tools are built for marketers, not owners.",
@@ -92,8 +160,14 @@
       "title": "Trading & System Monitoring Dashboards",
       "subtitle": "Custom desktop monitoring",
       "status": "Built",
-      "categories": ["Trading", "Automation"],
-      "stack": ["Python", "PowerShell"],
+      "categories": [
+        "Trading",
+        "Automation"
+      ],
+      "stack": [
+        "Python",
+        "PowerShell"
+      ],
       "link": null,
       "summary": "Custom, resizable desktop dashboards for monitoring trading bots, alongside live computer and application stats pulled in real time through PowerShell.",
       "problem": "Running several bots means you need one screen that shows what's running, what it's doing, and whether the machine is healthy.",
@@ -109,14 +183,20 @@
       "title": "Report Automation",
       "subtitle": "Client-ready PDFs from live data",
       "status": "Built",
-      "categories": ["Automation"],
-      "stack": ["Python", "PDF generation"],
+      "categories": [
+        "Automation"
+      ],
+      "stack": [
+        "Python",
+        "PDF generation"
+      ],
       "link": null,
       "summary": "Python pipelines that generate professional, client-ready PDF reports (business plans, website audits, proposals) from live data and research, repeatable rather than hand-formatted.",
       "problem": "Hand-formatting reports is slow and inconsistent.",
       "highlights": [
         "Generates business plans, website audits, and proposals as PDFs.",
-        "Pulls from live data and research so reports are repeatable."
+        "Pulls from live data and research so reports are repeatable.",
+        "Example: a technical and business audit for a local restaurant covering tech stack, security posture, and AI-readiness, with plain-language recommendations, generated by the automated pipeline."
       ],
       "needsInput": "A sample PDF (with client details removed)."
     },
@@ -126,8 +206,14 @@
       "title": "Boutique AI Systems",
       "subtitle": "Private, air-gapped local RAG",
       "status": "In development",
-      "categories": ["AI"],
-      "stack": ["Python", "RAG", "Local LLMs"],
+      "categories": [
+        "AI"
+      ],
+      "stack": [
+        "Python",
+        "RAG",
+        "Local LLMs"
+      ],
       "link": null,
       "summary": "Custom, air-gapped local retrieval-augmented generation systems for private document search, aimed at high-net-worth individuals and family offices with sensitive legal, financial, and tax documents.",
       "problem": "Sensitive documents can't be sent to cloud AI services, but people still want to search and ask questions about them.",
@@ -144,39 +230,125 @@
       "title": "J.T. Robinson Construction Website",
       "subtitle": "Hand-coded multi-page business site",
       "status": "In development",
-      "categories": ["Frontend"],
-      "stack": ["HTML", "CSS", "JavaScript"],
+      "categories": [
+        "Frontend"
+      ],
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
       "link": null,
       "summary": "A multi-page website (Home, Services, About, Contact) built from real code rather than a website-builder platform, for full ownership of the codebase. Not yet launched.",
       "problem": "Website builders lock you in; owning the code means no monthly platform fees and full control.",
-      "highlights": ["Home, Services, About, and Contact pages.", "Hand-coded, no site builder."],
+      "highlights": [
+        "Home, Services, About, and Contact pages.",
+        "Hand-coded, no site builder."
+      ],
       "needsInput": "Live link once launched."
     }
   ],
   "skills": [
-    { "group": "Languages & Core", "items": ["Python (primary)", "SQL", "REST APIs", "Git"] },
-    { "group": "Backend & Data", "items": ["FastAPI", "PostgreSQL", "Redis", "Celery", "SQLite", "DuckDB"] },
-    { "group": "Frontend & Apps", "items": ["React", "Tauri"] },
-    { "group": "Trading & Finance", "items": ["Alpaca API", "Binance US API", "Backtesting frameworks", "ML trade filtering", "Live/paper trading"] },
-    { "group": "AI & Automation", "items": ["MCP server development", "Claude skills", "LLM-integrated tooling", "Local LLMs", "RAG", "Claude Code"] },
-    { "group": "Deployment", "items": ["Docker", "Render", "API-key authentication"] },
-    { "group": "Integrations", "items": ["DataForSEO", "Google Places/Reviews API", "Twilio", "SendGrid"] }
+    {
+      "group": "Languages & Core",
+      "items": [
+        "Python (primary)",
+        "SQL",
+        "pandas",
+        "REST APIs",
+        "Git"
+      ]
+    },
+    {
+      "group": "Backend & Data",
+      "items": [
+        "FastAPI",
+        "PostgreSQL",
+        "Redis",
+        "Celery",
+        "SQLite",
+        "DuckDB"
+      ]
+    },
+    {
+      "group": "Frontend & Apps",
+      "items": [
+        "React",
+        "Tauri"
+      ]
+    },
+    {
+      "group": "Trading & Finance",
+      "items": [
+        "Alpaca API",
+        "Binance US API",
+        "Backtesting frameworks",
+        "ML trade filtering",
+        "Live/paper trading"
+      ]
+    },
+    {
+      "group": "AI & Automation",
+      "items": [
+        "MCP server development",
+        "Claude skills",
+        "LLM-integrated tooling",
+        "Local LLMs",
+        "RAG",
+        "Claude Code"
+      ]
+    },
+    {
+      "group": "Deployment",
+      "items": [
+        "Docker",
+        "Render",
+        "API-key authentication"
+      ]
+    },
+    {
+      "group": "Integrations",
+      "items": [
+        "DataForSEO",
+        "Google Places/Reviews API",
+        "Twilio",
+        "SendGrid"
+      ]
+    }
   ],
   "howIWork": [
     "Debugging and verification: trace failures to root cause, fix, and re-run end to end; verify with test suites and rendered-output checks before calling work done.",
     "Faster without skipping steps: Claude Code handles the mechanical work while I own the engineering judgment.",
+    "I report results honestly, including when something doesn't hold up. In my own strategy audit, five of six ideas were rejected before going live.",
+    "I use the whole Claude toolset on purpose: chat for scoping, Claude Code for building, MCP connectors, skills for repeatable processes, and scheduled jobs split between Claude tasks and plain Python so the AI only runs where it earns its cost.",
     "Same workflow across domains: trading systems, desktop tools, reporting pipelines, and AI agents connected to business data.",
     "Self-taught through building real projects, with the same end-to-end ownership I use running a construction business."
   ],
   "services": [
     "Trading bots: strategy backtesting, live/paper execution on Alpaca or Binance US",
+    "Strategy audits: walk-forward validation and statistical checks on your backtest before you risk capital",
     "AI integrations: MCP servers and Claude connectors over your business data",
     "Automation: scheduled reports, PDF generation, data pipelines",
     "Backend APIs with FastAPI and PostgreSQL, deployed with Docker"
   ],
   "timeline": [
-    { "when": "2014 - present", "what": "Owner, J.T. Robinson Construction", "detail": "needsInput: confirm dates and one line on scope.", "needsInput": true },
-    { "when": "needsInput", "what": "Started building software", "detail": "needsInput: when did you start coding seriously?", "needsInput": true },
-    { "when": "needsInput", "what": "Ledgerly deployed", "detail": "MCP server live on Render.", "needsInput": true }
+    {
+      "when": "2014 - present",
+      "what": "Owner, J.T. Robinson Construction",
+      "detail": "needsInput: confirm dates and one line on scope.",
+      "needsInput": true
+    },
+    {
+      "when": "needsInput",
+      "what": "Started building software",
+      "detail": "needsInput: when did you start coding seriously?",
+      "needsInput": true
+    },
+    {
+      "when": "needsInput",
+      "what": "Ledgerly deployed",
+      "detail": "MCP server live on Render.",
+      "needsInput": true
+    }
   ]
 }
