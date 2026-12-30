@@ -65,6 +65,14 @@ h3 { margin-top: 40px; }
 .skill-group { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
 .skill-group h4 { margin: 0 0 10px; color: var(--accent); }
 
+.certs { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.certs a { display: flex; gap: 14px; height: 100%; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; color: var(--text); }
+.certs a:hover, .certs a:focus-visible { border-color: var(--accent); }
+.certs strong, .certs .muted, .certs .more { display: block; }
+.certs .muted { font-size: .9rem; }
+.certs .more { margin-top: 8px; }
+.seal { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: #2dd4bf22; border: 1px solid var(--accent); color: var(--accent); font-weight: 700; }
+
 .summary { max-width: 800px; color: var(--muted); }
 .how li { margin-bottom: 8px; }
 .timeline { list-style: none; padding: 0; border-left: 2px solid var(--line); margin-left: 8px; }
