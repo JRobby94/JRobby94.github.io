@@ -25,6 +25,9 @@
   $("why").innerHTML = D.whyMe.map((w) => `<li><strong>${esc(w.title)}</strong><span>${esc(clean(w.text))}</span></li>`).join("");
   $("servicesList").innerHTML = D.services.map((s) => `<li>${esc(s)}</li>`).join("");
   $("skillsList").innerHTML = D.skills.map((g) => `<div class="skill-group"><h4>${esc(g.group)}</h4><div class="tags">${g.items.map((i) => `<span class="tag">${esc(i)}</span>`).join("")}</div></div>`).join("");
+  const C = D.certifications;
+  $("certList").innerHTML = C.items.map((c) => `<li><a href="${esc(c.url)}" target="_blank" rel="noopener"><span class="seal" aria-hidden="true">✓</span><span><strong>${esc(c.name)}</strong><span class="muted">${esc(C.issuer)} completion badge, ${esc(c.issued)}</span><span class="more">Verify badge →</span></span></a></li>`).join("");
+  $("certNote").textContent = C.note;
   $("howList").innerHTML = D.howIWork.map((h) => `<li>${esc(h)}</li>`).join("");
   // Timeline entries still marked needsInput are hidden on the live site until filled in.
   const tl = D.timeline.filter((t) => !t.needsInput);
@@ -96,6 +99,7 @@
   const intents = [
     { re: /\b(contact|email|reach|hire|phone|call|get in touch)\b/i, a: () => contactLine },
     { re: /\bupwork\b/i, a: () => `Jacob is on Upwork (identity verified): ${P.upwork}` },
+    { re: /\b(certs?|certified|certifications?|badges?|credentials?|academy)\b/i, a: () => `Jacob has earned these ${C.issuer} completion badges:\n` + C.items.map((c) => `• ${c.name} (${c.issued})`).join("\n") + `\n${C.note} Verify links are in the Certifications section.` },
     { re: /\b(rate|rates|price|pricing|cost|charge|hourly|budget|quote)\b/i, a: () => `Rates aren't listed on the site; they depend on the project. ${contactLine}` },
     { re: /\b(available|availability|freelance|contract|full[- ]?time|remote|relocat)/i, a: () => `${P.availability} Based in ${P.location}. ${contactLine}` },
     { re: /\b(all|list|what) (of )?(his |the )?projects?\b|\bportfolio\b|\bwhat has he built\b/i,
@@ -133,7 +137,7 @@
   function openChat() { $("chat").hidden = false; $("chatFab").hidden = true; if (!log.children.length) add("Hi! I can answer questions about Jacob's projects, skills, and availability, using only what's on this site.", "bot"); $("chatInput").focus(); }
   $("chatFab").onclick = openChat; $("openChatHero").onclick = openChat;
   $("chatClose").onclick = () => { $("chat").hidden = true; $("chatFab").hidden = false; };
-  const sugg = ["Has he built trading bots?", "What is Ledgerly?", "How does he validate strategies?", "Is he available for contracts?"];
+  const sugg = ["What is Ledgerly?", "What certifications does he have?", "Has he built trading bots?", "Is he available for contracts?"];
   $("chips").innerHTML = sugg.map((s) => `<button type="button">${esc(s)}</button>`).join("");
   $("chips").onclick = (e) => { if (e.target.tagName === "BUTTON") ask(e.target.textContent); };
   function ask(q) { q = q.trim().slice(0, 500); if (!q) return; add(q, "user"); setTimeout(() => add(answer(q), "bot"), 250); }

@@ -2,27 +2,27 @@
   "_note": "Single source of truth. The site AND the chatbot both read this file. Edit here; nothing else needs changing. Items marked needsInput are gaps for Jake to fill.",
   "profile": {
     "name": "Jacob Robinson",
-    "headline": "Software Developer | AI & Automation | Algorithmic Trading Systems",
-    "tagline": "I build production-grade Python systems: trading bots, AI tools connected to real business data, and full-stack apps. Available for freelance, contract, and full-time work.",
+    "headline": "AI Tools & Automation for Real Businesses | Claude Integrations | Python & Trading Systems",
+    "tagline": "I build practical tools: Claude connected to business data, automation that takes over repetitive work, lead research, reporting, and trading bots. I've also run a construction company since 2014, so I build for how businesses actually operate.",
     "location": "Madisonville, KY (open to remote)",
     "email": "buildabot@proton.me",
     "github": "https://github.com/JRobby94",
-    "availability": "Open to freelance/contract work and full-time development roles.",
-    "summary": "Self-taught software developer building production-grade Python systems: algorithmic trading bots, AI automation tools, and full-stack applications. Background as a business owner brings a practical, ship-it engineering approach: comfortable working solo across the full stack, from backend architecture to deployment, and fluent in modern AI-assisted development tools to move fast without sacrificing code quality. Particular depth in trading systems and applied AI.",
+    "availability": "Open to freelance and contract work, and full-time roles.",
+    "summary": "Self-taught builder and longtime contractor. I've owned a construction business since 2014, and I know budgets, job costing, scheduling, and clients from the inside. I use Claude Code to turn that experience into working software: AI assistants connected to business data, automation, reporting, and trading systems in Python. I direct the build, test every feature by hand, and keep iterating until it works.",
     "upwork": "https://www.upwork.com/freelancers/~01776b65ab5e755d1c"
   },
   "whyMe": [
     {
-      "title": "A business owner who codes",
-      "text": "I've run my own construction company since 2014 (needsInput: confirm year). I know budgets, deadlines, and clients, so I build what the business actually needs and ship it."
+      "title": "A business owner who builds",
+      "text": "I've run my own construction company since 2014. I know budgets, deadlines, and clients, so I focus on what the business actually needs."
     },
     {
       "title": "Safety and testing built in",
-      "text": "Read-only database access, validated inputs, and automated tests for injection attempts. I verify with test suites and rendered-output checks before I call work done."
+      "text": "Read-only database access, validated inputs, and automated tests for injection attempts. I test every feature before I call work done."
     },
     {
-      "title": "Fast with AI, with my own judgment",
-      "text": "Claude Code handles the mechanical work while I own the engineering judgment: what to test, what the real requirement is, and whether the result is correct."
+      "title": "Fast with AI, checked by a person",
+      "text": "Claude Code does the heavy lifting on the code. I decide what to build, test it by hand, and keep refining until the result is right."
     }
   ],
   "projects": [
@@ -75,6 +75,34 @@
       "thumb": "assets/ledgerly-answer.png"
     },
     {
+      "id": "painpoints",
+      "featured": true,
+      "title": "Local Business Pain-Point Finder",
+      "subtitle": "Find what local businesses struggle with before pitching a solution",
+      "status": "Built",
+      "categories": [
+        "AI",
+        "Automation",
+        "Data"
+      ],
+      "stack": [
+        "Python",
+        "Ollama (local LLM)",
+        "OpenStreetMap APIs",
+        "pandas"
+      ],
+      "link": null,
+      "summary": "A $0-cost pipeline that finds small local businesses, classifies their low-star review complaints with a local LLM, and ranks the most common operational pain points across the whole market.",
+      "problem": "Cold outreach with a guessed solution rarely lands. Real complaints in public reviews show what businesses actually need fixed.",
+      "highlights": [
+        "Discovers businesses across several cities and niches via OpenStreetMap (Nominatim geocoding + Overpass queries), with retries, de-duplication, and chain/franchise filtering.",
+        "Classifies each complaint into 9 operational categories (missed calls, slow quotes, billing, scheduling, follow-up, and more) with a local Ollama model, so no API keys or per-call cost.",
+        "Aggregates mentions across all businesses into a ranked pain-point list, then exports a ranked lead table (CSV) with the top pain point and evidence for each business.",
+        "Originally wired to Google Places and the Anthropic API; re-engineered to run fully free and local after weighing API costs.",
+        "Configurable targets (cities, niches, OSM tags, search radius) and a one-command end-to-end run."
+      ]
+    },
+    {
       "id": "trading",
       "featured": true,
       "title": "Algorithmic Trading Bot Platform",
@@ -105,6 +133,29 @@
         "Risk-parity position sizing and a walk-forward data splitter in the codebase."
       ],
       "needsInput": "Public repo or sanitized demo, a sample backtest chart, and any results you're comfortable publishing (no numbers are shown until you provide them)."
+    },
+    {
+      "id": "reports",
+      "featured": false,
+      "title": "Report Automation",
+      "subtitle": "Client-ready PDFs from live data",
+      "status": "Built",
+      "categories": [
+        "Automation"
+      ],
+      "stack": [
+        "Python",
+        "PDF generation"
+      ],
+      "link": null,
+      "summary": "Python pipelines that generate professional, client-ready PDF reports (business plans, website audits, proposals) from live data and research, repeatable rather than hand-formatted.",
+      "problem": "Hand-formatting reports is slow and inconsistent.",
+      "highlights": [
+        "Generates business plans, website audits, and proposals as PDFs.",
+        "Pulls from live data and research so reports are repeatable.",
+        "Example: a technical and business audit for a local restaurant covering tech stack, security posture, and AI-readiness, with plain-language recommendations, generated by the automated pipeline."
+      ],
+      "needsInput": "A sample PDF (with client details removed)."
     },
     {
       "id": "audit",
@@ -145,6 +196,52 @@
       ]
     },
     {
+      "id": "dashboards",
+      "featured": false,
+      "title": "Trading & System Monitoring Dashboards",
+      "subtitle": "Custom desktop monitoring",
+      "status": "Built",
+      "categories": [
+        "Trading",
+        "Automation"
+      ],
+      "stack": [
+        "Python",
+        "PowerShell"
+      ],
+      "link": null,
+      "summary": "Custom, resizable desktop dashboards for monitoring trading bots, alongside live computer and application stats pulled in real time through PowerShell.",
+      "problem": "Running several bots means you need one screen that shows what's running, what it's doing, and whether the machine is healthy.",
+      "highlights": [
+        "Resizable desktop dashboards for live bot monitoring.",
+        "Real-time system and application stats via PowerShell."
+      ],
+      "needsInput": "Screenshot."
+    },
+    {
+      "id": "website",
+      "featured": false,
+      "title": "J.T. Robinson Construction Website",
+      "subtitle": "Hand-coded multi-page business site",
+      "status": "In development",
+      "categories": [
+        "Frontend"
+      ],
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "link": null,
+      "summary": "A multi-page website (Home, Services, About, Contact) built from real code rather than a website-builder platform, for full ownership of the codebase. Not yet launched.",
+      "problem": "Website builders lock you in; owning the code means no monthly platform fees and full control.",
+      "highlights": [
+        "Home, Services, About, and Contact pages.",
+        "Hand-coded, no site builder."
+      ],
+      "needsInput": "Live link once launched."
+    },
+    {
       "id": "seo",
       "featured": false,
       "title": "Local SEO Diagnostic & Automation Platform",
@@ -177,80 +274,6 @@
       "hiddenReason": "Jake 12/6: not built / not recognized. Resume claim to fix."
     },
     {
-      "id": "dashboards",
-      "featured": false,
-      "title": "Trading & System Monitoring Dashboards",
-      "subtitle": "Custom desktop monitoring",
-      "status": "Built",
-      "categories": [
-        "Trading",
-        "Automation"
-      ],
-      "stack": [
-        "Python",
-        "PowerShell"
-      ],
-      "link": null,
-      "summary": "Custom, resizable desktop dashboards for monitoring trading bots, alongside live computer and application stats pulled in real time through PowerShell.",
-      "problem": "Running several bots means you need one screen that shows what's running, what it's doing, and whether the machine is healthy.",
-      "highlights": [
-        "Resizable desktop dashboards for live bot monitoring.",
-        "Real-time system and application stats via PowerShell."
-      ],
-      "needsInput": "Screenshot."
-    },
-    {
-      "id": "painpoints",
-      "featured": false,
-      "title": "Local Business Pain-Point Finder",
-      "subtitle": "Find what local businesses struggle with before pitching a solution",
-      "status": "Built",
-      "categories": [
-        "AI",
-        "Automation",
-        "Data"
-      ],
-      "stack": [
-        "Python",
-        "Ollama (local LLM)",
-        "OpenStreetMap APIs",
-        "pandas"
-      ],
-      "link": null,
-      "summary": "A $0-cost pipeline that finds small local businesses, classifies their low-star review complaints with a local LLM, and ranks the most common operational pain points across the whole market.",
-      "problem": "Cold outreach with a guessed solution rarely lands. Real complaints in public reviews show what businesses actually need fixed.",
-      "highlights": [
-        "Discovers businesses across several cities and niches via OpenStreetMap (Nominatim geocoding + Overpass queries), with retries, de-duplication, and chain/franchise filtering.",
-        "Classifies each complaint into 9 operational categories (missed calls, slow quotes, billing, scheduling, follow-up, and more) with a local Ollama model, so no API keys or per-call cost.",
-        "Aggregates mentions across all businesses into a ranked pain-point list, then exports a ranked lead table (CSV) with the top pain point and evidence for each business.",
-        "Originally wired to Google Places and the Anthropic API; re-engineered to run fully free and local after weighing API costs.",
-        "Configurable targets (cities, niches, OSM tags, search radius) and a one-command end-to-end run."
-      ]
-    },
-    {
-      "id": "reports",
-      "featured": false,
-      "title": "Report Automation",
-      "subtitle": "Client-ready PDFs from live data",
-      "status": "Built",
-      "categories": [
-        "Automation"
-      ],
-      "stack": [
-        "Python",
-        "PDF generation"
-      ],
-      "link": null,
-      "summary": "Python pipelines that generate professional, client-ready PDF reports (business plans, website audits, proposals) from live data and research, repeatable rather than hand-formatted.",
-      "problem": "Hand-formatting reports is slow and inconsistent.",
-      "highlights": [
-        "Generates business plans, website audits, and proposals as PDFs.",
-        "Pulls from live data and research so reports are repeatable.",
-        "Example: a technical and business audit for a local restaurant covering tech stack, security posture, and AI-readiness, with plain-language recommendations, generated by the automated pipeline."
-      ],
-      "needsInput": "A sample PDF (with client details removed)."
-    },
-    {
       "id": "rag",
       "featured": false,
       "title": "Boutique AI Systems",
@@ -275,32 +298,20 @@
       "needsInput": "Short demo on dummy documents, if possible.",
       "hidden": true,
       "hiddenReason": "Jake 12/6: not built / not recognized. Resume claim to fix."
-    },
-    {
-      "id": "website",
-      "featured": false,
-      "title": "J.T. Robinson Construction Website",
-      "subtitle": "Hand-coded multi-page business site",
-      "status": "In development",
-      "categories": [
-        "Frontend"
-      ],
-      "stack": [
-        "HTML",
-        "CSS",
-        "JavaScript"
-      ],
-      "link": null,
-      "summary": "A multi-page website (Home, Services, About, Contact) built from real code rather than a website-builder platform, for full ownership of the codebase. Not yet launched.",
-      "problem": "Website builders lock you in; owning the code means no monthly platform fees and full control.",
-      "highlights": [
-        "Home, Services, About, and Contact pages.",
-        "Hand-coded, no site builder."
-      ],
-      "needsInput": "Live link once launched."
     }
   ],
   "skills": [
+    {
+      "group": "AI & Automation",
+      "items": [
+        "MCP server development",
+        "Claude skills",
+        "LLM-integrated tooling",
+        "Local LLMs",
+        "Ollama",
+        "Claude Code"
+      ]
+    },
     {
       "group": "Languages & Core",
       "items": [
@@ -320,6 +331,14 @@
       ]
     },
     {
+      "group": "Deployment",
+      "items": [
+        "Docker",
+        "Render",
+        "API-key authentication"
+      ]
+    },
+    {
       "group": "Trading & Finance",
       "items": [
         "Alpaca API",
@@ -330,46 +349,64 @@
       ]
     },
     {
-      "group": "AI & Automation",
+      "group": "Business & Construction",
       "items": [
-        "MCP server development",
-        "Claude skills",
-        "LLM-integrated tooling",
-        "Local LLMs",
-        "Ollama",
-        "Claude Code"
-      ]
-    },
-    {
-      "group": "Deployment",
-      "items": [
-        "Docker",
-        "Render",
-        "API-key authentication"
+        "Budgeting & job costing",
+        "Estimating",
+        "Accounts payable/receivable",
+        "Project management",
+        "Client relations",
+        "Hiring & training"
       ]
     }
   ],
+  "certifications": {
+    "issuer": "Claude Academy",
+    "note": "Actively working on additional Claude certifications.",
+    "items": [
+      {
+        "name": "Claude 101",
+        "issued": "September 2026",
+        "url": "https://academy.claude.com/verify/9d0e7a69137a73ff0e55b97434e9f6f1"
+      },
+      {
+        "name": "Claude Code 101",
+        "issued": "September 2026",
+        "url": "https://academy.claude.com/verify/33c10540b6ea2863f22dd442392956f4"
+      },
+      {
+        "name": "Claude Platform 101",
+        "issued": "December 2026",
+        "url": "https://academy.claude.com/verify/29f40deccb93d1b4597836965376cca6"
+      },
+      {
+        "name": "Introduction to Claude Cowork",
+        "issued": "September 2026",
+        "url": "https://academy.claude.com/verify/f62c5f62d5695fbf7a86e7e487d92aa3"
+      }
+    ]
+  },
   "howIWork": [
-    "Debugging and verification: trace failures to root cause, fix, and re-run end to end; verify with test suites and rendered-output checks before calling work done.",
-    "Faster without skipping steps: Claude Code handles the mechanical work while I own the engineering judgment.",
+    "Test before calling it done: run every feature by hand, back it with automated tests where they fit, and re-run end to end after a fix.",
+    "Claude Code writes and reviews the code; I set the requirements, check the results, and decide when it's right.",
     "I report results honestly, including when something doesn't hold up. In my own strategy audit, five of six ideas were rejected before going live.",
     "I use the whole Claude toolset on purpose: chat for scoping, Claude Code for building, MCP connectors, skills for repeatable processes, and scheduled jobs split between Claude tasks and plain Python so the AI only runs where it earns its cost.",
-    "Same workflow across domains: trading systems, desktop tools, reporting pipelines, and AI agents connected to business data.",
+    "Same workflow across domains: business tools, reporting pipelines, AI agents connected to business data, and trading systems.",
     "Self-taught through building real projects, with the same end-to-end ownership I use running a construction business."
   ],
   "services": [
-    "Trading bots: strategy backtesting, live/paper execution on Alpaca or Binance US",
-    "Strategy audits: walk-forward validation and statistical checks on your backtest before you risk capital",
     "AI integrations: MCP servers and Claude connectors over your business data",
+    "Business tools: lead research, internal data lookups, and low-stock or daily-report workflows",
     "Automation: scheduled reports, PDF generation, data pipelines",
-    "Python APIs and integrations: connecting platforms, data feeds, and internal tools, deployed with Docker"
+    "Python APIs and integrations: connecting platforms, data feeds, and internal tools, deployed with Docker",
+    "Trading bots: strategy backtesting, live/paper execution on Alpaca or Binance US",
+    "Strategy audits: walk-forward validation and statistical checks on your backtest before you risk capital"
   ],
   "timeline": [
     {
       "when": "2014 - present",
       "what": "Owner, J.T. Robinson Construction",
-      "detail": "needsInput: confirm dates and one line on scope.",
-      "needsInput": true
+      "detail": "Residential and commercial contracting: estimates, budgets, crews, subcontractors, and clients."
     },
     {
       "when": "needsInput",
